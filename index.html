@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date with Noor ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:2.5rem;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:15px;
+    font-size:20px;
+    cursor:pointer;
+    margin:20px;
+}
+
+#yesBtn{
+    background:white;
+    color:#ff4d88;
+}
+
+#noBtn{
+    background:#ff4d88;
+    color:white;
+    position:absolute;
+}
+
+#dateSection{
+    display:none;
+    margin-top:20px;
+}
+
+input{
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    margin:10px;
+    font-size:18px;
+}
+
+#result{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="question">
+<h1>Will you go on a date with me, Noor? ❤️</h1>
+
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 🙈</button>
+</div>
+
+<div id="dateSection">
+<h2>Choose the date and time 🥰</h2>
+
+<input type="date" id="date"><br>
+<input type="time" id="time"><br>
+
+<button onclick="confirmDate()">Confirm ❤️</button>
+</div>
+
+<div id="result">
+<h1>🎉 It's a date! 🎉</h1>
+
+<h2 id="chosenDate"></h2>
+<h2 id="chosenTime"></h2>
+
+<p>Can't wait to see you ❤️</p>
+</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+let x = Math.random()*(window.innerWidth-150);
+let y = Math.random()*(window.innerHeight-100);
+
+noBtn.style.left = x+"px";
+noBtn.style.top = y+"px";
+
+});
+
+document.getElementById("yesBtn").onclick=()=>{
+
+document.getElementById("question").style.display="none";
+document.getElementById("dateSection").style.display="block";
+
+}
+
+function confirmDate(){
+
+let date = document.getElementById("date").value;
+let time = document.getElementById("time").value;
+
+if(date==="" || time===""){
+alert("Choose date and time ❤️");
+return;
+}
+
+document.getElementById("dateSection").style.display="none";
+document.getElementById("result").style.display="block";
+
+document.getElementById("chosenDate").innerHTML="📅 "+date;
+document.getElementById("chosenTime").innerHTML="⏰ "+time;
+
+}
+
+</script>
+
+</body>
+</html>
